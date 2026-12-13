@@ -1,4 +1,5 @@
 CFLAGS=-g
+CPPFLAGS=$(shell pkg-config --cflags libcrypto zlib 2>/dev/null)
 CC=gcc
 
 PROG=update-cache show-diff init-db write-tree read-tree commit-tree cat-file
@@ -8,7 +9,7 @@ all: $(PROG)
 install: $(PROG)
 	install $(PROG) $(HOME)/bin/
 
-LIBS= -lssl
+LIBS= $(shell pkg-config --libs libcrypto zlib 2>/dev/null || echo -lcrypto -lz)
 
 init-db: init-db.o
 
